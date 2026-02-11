@@ -2,14 +2,23 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Card from "../components/Card";
 import Button from "../components/Button";
-import ProgressDots from "../components/ProgressDots";
 import { useForm } from "../lib/FormContext";
+
+const options = [
+  { key: "american", label: "American", icon: "🍔" },
+  { key: "italian", label: "Italian", icon: "🍝" },
+  { key: "asian", label: "Asian", icon: "🍜" },
+  { key: "other", label: "Other", icon: "✨" },
+];
 
 export default function Cuisine() {
   const navigate = useNavigate();
-  const { updateForm } = useForm();
-  const [cuisine, setCuisine] = useState("");
-  const [other, setOther] = useState("");
+  const { form, updateForm } = useForm();
+
+  const [cuisine, setCuisine] = useState(form.cuisine || "");
+  const [other, setOther] = useState(form.cuisine_other || "");
+
+  const canContinue = cuisine && (cuisine !== "other" || other.trim());
 
   const handleContinue = async () => {
     await updateForm({
@@ -19,39 +28,51 @@ export default function Cuisine() {
     navigate("/restaurants");
   };
 
-  const options = ["american", "italian", "asian", "other"];
-
   return (
-    <Card>
-      <ProgressDots step={3} />
-      <h2 className="heading text-2xl mb-4">What would you like to eat?</h2>
+    <div className="w-full max-w-[520px] page-animate">
+      <Card>
+        <h2 className="heading text-5xl text-purple-700 text-center">Food</h2>
 
-      <div className="grid gap-3">
-        {options.map((opt) => (
-          <button
-            key={opt}
-            onClick={() => setCuisine(opt)}
-            className={`p-3 rounded-xl border ${
-              cuisine === opt ? "bg-pink-200" : "bg-white"
-            }`}
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {options.map((opt) => {
+            const selected = cuisine === opt.key;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => setCuisine(opt.key)}
+                className={[
+                  "rounded-3xl p-4 border text-left transition",
+                  "bg-gradient-to-br from-pink-100/70 via-purple-100/60 to-blue-100/70",
+                  selected ? "ring-2 ring-pink-200 border-pink-300 shadow-lg" : "border-white/70 hover:shadow-md",
+                ].join(" ")}
+              >
+                <div className="text-3xl">{opt.icon}</div>
+                <div className="mt-2 font-semibold text-purple-800">{opt.label}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {cuisine === "other" && (
+          <input
+            className="mt-4 w-full rounded-2xl border border-white/70 bg-white/70 px-4 py-3 text-purple-800 outline-none focus:ring-2 focus:ring-pink-200"
+            placeholder="Type cuisine…"
+            value={other}
+            onChange={(e) => setOther(e.target.value)}
+          />
+        )}
+
+        <div className="mt-6">
+          <Button
+            onClick={handleContinue}
+            disabled={!canContinue}
+            className={!canContinue ? "opacity-60 cursor-not-allowed" : ""}
           >
-            {opt.toUpperCase()}
-          </button>
-        ))}
-      </div>
-
-      {cuisine === "other" && (
-        <input
-          className="border rounded-xl p-2 mt-3 w-full"
-          placeholder="Type cuisine..."
-          value={other}
-          onChange={(e) => setOther(e.target.value)}
-        />
-      )}
-
-      <Button onClick={handleContinue} className="mt-4">
-        Continue
-      </Button>
-    </Card>
+            Continue 💗
+          </Button>
+        </div>
+      </Card>
+    </div>
   );
 }

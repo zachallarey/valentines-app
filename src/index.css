@@ -1,23 +1,85 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+:root {
+  --pastel-pink: #ffd6e8;
+  --pastel-rose: #ffc8dd;
+  --pastel-purple: #d9d6ff;
+  --pastel-blue: #cfe9ff;
+  --pastel-lav: #efe7ff;
+}
 
 body {
   font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 600px at 15% 15%, var(--pastel-lav), transparent 70%),
+    radial-gradient(900px 600px at 85% 20%, var(--pastel-blue), transparent 70%),
+    radial-gradient(900px 600px at 50% 90%, var(--pastel-rose), transparent 70%),
+    linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
 }
 
 .heading {
   font-family: "Dancing Script", cursive;
 }
 
-/* floating hearts */
-@keyframes float {
-  0% { transform: translateY(0) scale(1); opacity: 0.6; }
-  50% { transform: translateY(-40px) scale(1.2); opacity: 1; }
-  100% { transform: translateY(-80px) scale(1); opacity: 0; }
+/* Page enter animation */
+@keyframes pagePop {
+  0% { transform: translateY(12px) scale(0.98); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.page-animate {
+  animation: pagePop 420ms ease-out both;
 }
 
-.heart {
+/* Floating sticker animation */
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.0; }
+  10% { opacity: 0.75; }
+  60% { opacity: 1; }
+  100% { transform: translateY(-110px) rotate(14deg) scale(1.08); opacity: 0; }
+}
+.float-sticker {
   position: absolute;
-  animation: float 6s linear infinite;
+  animation: floatUp 7s linear infinite;
+}
+
+/* Subtle sparkle shimmer */
+@keyframes shimmer {
+  0% { transform: translateX(-60%); opacity: 0; }
+  30% { opacity: 0.65; }
+  100% { transform: translateX(160%); opacity: 0; }
+}
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-60%);
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255,255,255,0.6) 35%,
+    transparent 70%
+  );
+  animation: shimmer 1.9s ease-in-out infinite;
+}
+
+/* Soft pulse (cute) */
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+/* Pastel glow ring */
+.glow-ring {
+  box-shadow:
+    0 10px 30px rgba(255, 180, 220, 0.35),
+    0 6px 18px rgba(180, 210, 255, 0.30);
 }

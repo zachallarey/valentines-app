@@ -25,7 +25,7 @@ export default function Ask() {
   return (
     <Card>
       <ProgressDots step={1} />
-      <h2 className="heading text-3xl mb-6">Will you be my Valentine?</h2>
+      <h2 className="heading text-3xl mb-6">Will you be my Valentine Cynthia Qu?</h2>
       <div className="flex gap-4 justify-center relative">
         <Button onClick={handleYes}>YES</Button>
 
