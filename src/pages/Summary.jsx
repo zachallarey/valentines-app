@@ -77,9 +77,10 @@ export default function Summary() {
         </div>
 
         <div className="mt-4 text-center text-xs text-purple-500/80">
-          (i love you! 🎀 -zach)
+          (i love you! come outside for the next surprise🎀 -zach)
         </div>
       </Card>
     </PageShell>
   );
 }
+
